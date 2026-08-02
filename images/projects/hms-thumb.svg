@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Property management system project placeholder thumbnail">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2EB096"/>
+      <stop offset="100%" stop-color="#19322b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g2)"/>
+  <g fill="none" stroke="#eafff8" stroke-width="1.5" opacity="0.3">
+    <rect x="80" y="120" width="120" height="120"/>
+    <rect x="260" y="90" width="120" height="150"/>
+    <rect x="440" y="140" width="120" height="100"/>
+  </g>
+  <text x="50%" y="88%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#eafff8" font-weight="600" letter-spacing="1">HMS &mdash; Property Management</text>
+</svg>

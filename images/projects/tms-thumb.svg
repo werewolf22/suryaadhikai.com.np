@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Travel management system project placeholder thumbnail">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#297a69"/>
+      <stop offset="100%" stop-color="#142520"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g3)"/>
+  <g fill="none" stroke="#94d2c2" stroke-width="2" opacity="0.35">
+    <path d="M40 260 Q 320 60 600 260" />
+    <circle cx="40" cy="260" r="5" fill="#94d2c2" stroke="none"/>
+    <circle cx="600" cy="260" r="5" fill="#94d2c2" stroke="none"/>
+  </g>
+  <text x="50%" y="88%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#eafff8" font-weight="600" letter-spacing="1">TMS &mdash; Travel Management</text>
+</svg>

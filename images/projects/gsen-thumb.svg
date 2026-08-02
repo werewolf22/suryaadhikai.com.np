@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="GSEN Consultancy project placeholder thumbnail">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b8a76"/>
+      <stop offset="100%" stop-color="#142520"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g1)"/>
+  <g fill="none" stroke="#94d2c2" stroke-width="1.5" opacity="0.35">
+    <path d="M0 300 L640 260"/>
+    <path d="M0 340 L640 300"/>
+  </g>
+  <text x="50%" y="48%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="40" fill="#eafff8" font-weight="600">GSEN</text>
+  <text x="50%" y="62%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" fill="#94d2c2" letter-spacing="2">CONSULTANCY</text>
+</svg>
