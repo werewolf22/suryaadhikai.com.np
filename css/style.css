@@ -1,28 +1,11 @@
+@import url(tokens.css);
 @import url(normalize.css);
 
 /* ==========================================================================
-   Design tokens — same palette as before, just named so the theme
-   (teal/green + wolf artwork) stays consistent everywhere it's reused.
+   Component styles use the semantic tokens defined in tokens.css.
+   Legacy aliases (--color-hero, --color-navbar, etc.) are kept so existing
+   rules below keep working during the transition.
    ========================================================================== */
-:root {
-    --color-bg-green: #2D7E3E;
-    --color-hero: #2b8a76;
-    --color-navbar: #297a69;
-    --color-accent: #2EB096;
-    --color-accent-strong: #41BF5C;
-    --color-button: #009782;
-    --color-line: #256658;
-    --color-flow: #19c39f;
-    --color-loader: #94d2c2;
-    --color-loader-dark: #19322b;
-    --color-text: #142520;
-    --color-footer-bg: #1b1b1b;
-    --color-footer-text: #d3d3d3;
-    --color-panel: #1f5b4d;
-
-    --transition-fast: 0.25s ease;
-    --transition-medium: 0.5s ease;
-}
 
 /* Respect reduced-motion preference globally; components below only add
    *extra* motion on top of this, never motion that ignores it. */
@@ -46,7 +29,7 @@ html {
   left: 0;
   width: 100%;
   height: 100%;
-  background: #111;
+  background: var(--color-bg-inverse);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -91,30 +74,79 @@ body::before {
     left: 0;
     height: 100vh;
     width: 100vw;
-    background: rgba(45, 126, 62, 0.7);
+    background: var(--color-surface-overlay);
     z-index: -1;
 }
 
 body {
     position: relative;
-    background: var(--color-bg-green) no-repeat center 20px url(../images/werewolf-bg.png);
+    background: var(--color-bg-primary) no-repeat center 20px url(../images/werewolf-bg.png);
     background-size: cover;
     background-attachment: fixed;
     min-height: 100vh;
-    color: var(--color-text);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+    line-height: var(--line-height-normal);
+    transition: background-color var(--duration-normal) var(--easing-default),
+                color var(--duration-normal) var(--easing-default);
+}
+
+/* In dark mode the wolf artwork is too busy behind ink surfaces; keep it
+   visible but much quieter, and let the paper/ink palette dominate. */
+[data-theme="dark"] body {
+    background-image: linear-gradient(to bottom, var(--color-bg-primary), transparent 40%),
+                      url(../images/werewolf-bg.png);
+    background-blend-mode: normal, luminosity;
+}
+
+[data-theme="dark"] body::before {
+    background: rgba(18, 18, 17, 0.82);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body {
+        background-image: linear-gradient(to bottom, var(--color-bg-primary), transparent 40%),
+                          url(../images/werewolf-bg.png);
+        background-blend-mode: normal, luminosity;
+    }
+
+    :root:not([data-theme="light"]) body::before {
+        background: rgba(18, 18, 17, 0.82);
+    }
 }
 
 a {
     text-decoration: none;
 }
 
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    z-index: 10000;
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--border-radius-md);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: top var(--duration-fast) var(--easing-default);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+    outline: 3px solid var(--color-border-focus);
+    outline-offset: 3px;
+}
+
 /* Visible focus states everywhere (keyboard navigation requirement) */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
-    outline: 3px solid var(--color-loader);
+    outline: 3px solid var(--color-border-focus);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-focus);
 }
 
 .navbar {
@@ -125,7 +157,9 @@ button:focus-visible,
     top: 0;
     background-color: var(--color-navbar);
     z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    box-shadow: var(--shadow-md);
+    transition: background-color var(--duration-normal) var(--easing-default),
+                box-shadow var(--duration-normal) var(--easing-default);
 }
 
 .navbar img {
@@ -133,30 +167,92 @@ button:focus-visible,
     width: 80px;
 }
 
-.navbar h1 {
-    font-family: "Dancing Script", cursive;
+.navbar-title {
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-2xl);
     text-align: center;
-    padding-top: 20px;
+    padding-top: var(--space-4);
+    color: var(--color-text-inverse);
 }
 
 .portfolio-button {
     border: none;
-    border-radius: 10px;
-    padding: 5px 10px;
-    font-size: 2em;
-    background-color: var(--color-accent);
-    margin-top: 40px;
-    margin-right: 20px;
+    border-radius: var(--border-radius-md);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-2xl);
+    font-family: var(--font-family-display);
+    background-color: var(--color-accent-primary);
+    color: var(--color-text-inverse);
+    margin-top: var(--space-10);
+    margin-right: var(--space-5);
     cursor: pointer;
-    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    transition: opacity var(--transition-fast),
+                transform var(--transition-fast),
+                background-color var(--duration-normal) var(--easing-default);
 }
 
 .portfolio-button:hover {
-    opacity: 0.5;
+    opacity: 0.85;
+    transform: translateY(-2px);
 }
 
 .portfolio-button:active {
-    background-color: var(--color-accent-strong);
+    background-color: var(--color-accent-primary-active);
+}
+
+/* --------------------------------------------------------------------------
+   Theme toggle
+   -------------------------------------------------------------------------- */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-full);
+    background: transparent;
+    color: var(--color-text-inverse);
+    cursor: pointer;
+    margin-right: var(--space-5);
+    transition: background var(--duration-fast) var(--easing-default),
+                border-color var(--duration-fast) var(--easing-default),
+                transform var(--duration-fast) var(--easing-default);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background: var(--color-accent-primary);
+    border-color: var(--color-accent-primary);
+    transform: scale(1.08);
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.theme-toggle .theme-icon-dark {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .theme-icon-light {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .theme-icon-dark {
+    display: inline-block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .theme-icon-light {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]) .theme-toggle .theme-icon-dark {
+        display: inline-block;
+    }
 }
 
 main {
@@ -173,34 +269,54 @@ main {
    ========================================================================== */
 .hero-layout {
     position: relative;
-    margin: 0 20px 4em;
+    margin: 0 var(--space-5) var(--space-10);
 }
 
 .hero {
-    background-color: var(--color-hero);
-    width: 65%;
-    border-radius: 20px;
-    padding: 20px;
+    background-color: var(--color-bg-secondary);
+    width: calc(100% - var(--space-10));
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-5);
     position: relative;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    box-shadow: var(--shadow-md);
     z-index: 999;
+    transition: background-color var(--duration-normal) var(--easing-default),
+                box-shadow var(--duration-normal) var(--easing-default);
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        width: 65%;
+    }
+}
+
+.hero h1,
+.hero h2,
+.hero p,
+.hero ul li,
+.hero .contact-hint {
+    color: var(--color-text-inverse);
+}
+
+.hero .contact-hint {
+    opacity: 0.9;
 }
 
 .hero p, .hero ul li {
-    font-size: x-large;
-    text-align: justify;
+    font-size: var(--font-size-lg);
+    text-align: start;
 }
 
 .hero a.portfolio-button {
-    background-color: var(--color-button);
-    color: black;
-    font-family: 'Dancing Script';
+    background-color: var(--color-accent-secondary);
+    color: #ffffff;
+    font-family: var(--font-family-display);
     margin: 0;
 }
 
 .hero img {
     border-radius: 50%;
-    width: 270px;
+    width: clamp(150px, 25vw, 270px);
 }
 
 .hero #hero-header {
@@ -212,7 +328,7 @@ main {
     display: inline;
     position: relative;
     width: fit-content;
-    margin-right: 1em;
+    margin-right: var(--space-4);
 }
 
 .hero-img-wrapper::after {
@@ -222,7 +338,7 @@ main {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(45, 126, 62, 0.5);
+    background-color: var(--color-surface-overlay);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -234,63 +350,35 @@ main {
    overflow past its right edge.
    ========================================================================== */
 .tech-nav {
-    position: absolute;
-    top: 20px;
-    left: calc(75% + 30px);
-    right: 0;
+    position: static;
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3.2em;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-7);
+    flex-wrap: wrap;
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin-bottom: var(--space-6);
 }
 
-/* static glowing spine linking the four nodes to each other */
-.tech-nav::before {
-    content: "";
-    position: absolute;
-    top: 14px;
-    left: 13px;
-    width: 2px;
-    height: calc(100% - 28px);
-    background: linear-gradient(to bottom, transparent, var(--color-loader), transparent);
-    box-shadow: 0 0 8px 1px var(--color-loader);
-    opacity: 0.7;
+/* The decorative spine and dashed connectors are pseudo-elements; they
+   are not in the DOM and cannot be announced, but we also hide them from
+   any assistive tech that exposes generated content. */
+.tech-nav::before,
+.tech-node::before {
+    content: none;
 }
 
 .tech-node {
     position: relative;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.7em;
+    gap: var(--space-2);
+    min-height: 44px;
+    min-width: 44px;
     animation: node-float 3s ease-in-out infinite;
-}
-
-/* each node gets its own line of data flowing out of it and into the
-   hero section (leftward) — the "skills flowing toward hero" motif,
-   done as a marching dashed line via an animated background-position
-   rather than JS, so every node animates independently for free. */
-.tech-node::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    transform: translateY(-50%);
-    width: 300px;
-    height: 3px;
-    margin-right: 12px;
-    background-image: repeating-linear-gradient(to left, var(--color-flow) 0 8px, transparent 8px 18px);
-    background-size: 36px 100%;
-    opacity: 0.85;
-    animation: flow-to-hero 1s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes flow-to-hero {
-    from { background-position: 0 0; }
-    to   { background-position: -36px 0; }
 }
 
 .tech-node:nth-child(1) { animation-delay: 0s; }
@@ -307,16 +395,16 @@ main {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--color-loader);
+    background: var(--color-border-focus);
     box-shadow: 0 0 6px 1px rgba(148, 210, 194, 0.6);
     flex-shrink: 0;
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .node-label {
-    font-size: 1.2em;
-    font-weight: 600;
-    color: #eafff8;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-inverse);
     text-shadow: 0 0 4px rgba(0,0,0,0.4);
     transition: color var(--transition-fast), text-shadow var(--transition-fast);
 }
@@ -329,12 +417,12 @@ main {
 .tech-node:hover .node-dot,
 .tech-node:focus-visible .node-dot {
     transform: scale(1.35);
-    box-shadow: 0 0 14px 4px var(--color-accent);
+    box-shadow: 0 0 14px 4px var(--color-accent-primary);
 }
 
 .tech-node:hover .node-label,
 .tech-node:focus-visible .node-label {
-    color: var(--color-accent);
+    color: var(--color-accent-primary);
     text-shadow: 0 0 10px rgba(46, 176, 150, 0.8);
 }
 
@@ -345,35 +433,29 @@ main {
    toggles the Projects Overview panel instead of navigating away.
    ========================================================================== */
 .web-apps-toggle {
-    position: absolute;
-    left: calc(75% + 30px);
-    bottom: 0;
-    z-index: 5;
-    display: inline-flex;
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin: var(--space-6) auto 0;
     align-items: center;
-    gap: 0.5em;
+    gap: var(--space-2);
     border: none;
-    border-radius: 999px;
-    padding: 14px 24px;
-    background-color: var(--color-button);
-    color: #eafff8;
-    font-family: 'Dancing Script', cursive;
-    font-size: 1.6em;
+    border-radius: var(--border-radius-full);
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-accent-primary);
+    color: #ffffff;
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-lg);
     cursor: pointer;
-    box-shadow: 0 0 10px 2px rgba(0, 151, 130, 0.6);
-    animation: fab-glow 3s ease-in-out infinite;
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-@keyframes fab-glow {
-    0%, 100% { box-shadow: 0 0 10px 2px rgba(0, 151, 130, 0.5); }
-    50%      { box-shadow: 0 0 18px 6px rgba(0, 151, 130, 0.85); }
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                background-color var(--duration-normal) var(--easing-default);
 }
 
 .web-apps-toggle:hover,
 .web-apps-toggle:focus-visible {
-    transform: scale(1.08);
-    box-shadow: 0 0 22px 8px rgba(46, 176, 150, 0.9);
+    transform: scale(1.04);
+    box-shadow: var(--shadow-lg);
 }
 
 .web-apps-toggle .chevron {
@@ -385,40 +467,16 @@ main {
     transform: rotate(180deg);
 }
 
-/* the line carrying data from the hero section out to this button —
-   same marching-dash technique as the tech-node connectors, mirrored
-   so the dashes march rightward, into the button. */
+/* Decorative dashed connector is pseudo-element content; kept as visual
+   only, never in the accessibility tree. */
 .web-apps-toggle::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    transform: translateY(-50%);
-    width: 300px;
-    height: 3px;
-    margin-right: 14px;
-    background-image: repeating-linear-gradient(to right, var(--color-flow) 0 8px, transparent 8px 18px);
-    background-size: 36px 100%;
-    opacity: 0.85;
-    animation: flow-to-button 1s linear infinite;
-    pointer-events: none;
-    z-index: 0;
+    content: none;
 }
 
-@keyframes flow-to-button {
-    from { background-position: 0 0; }
-    to   { background-position: 36px 0; }
-}
-
-/* ==========================================================================
-   Projects Overview panel — slides open below the hero when the
-   Web Apps button is toggled. Height is measured in JS for a smooth
-   transition since the content height isn't known up front.
-   ========================================================================== */
 .projects-panel {
-    max-width: 1100px;
-    margin: 3em auto 0;
-    padding: 0 20px;
+    max-width: var(--max-width-wide);
+    margin: var(--space-8) auto 0;
+    padding: 0 var(--space-5);
     max-height: 0;
     opacity: 0;
     overflow: hidden;
@@ -427,19 +485,25 @@ main {
 }
 
 .projects-panel.is-open {
+    /* A generous fixed max-height avoids the race condition where JS measured
+       scrollHeight while the panel was still collapsed (returning 0). The
+       real content height is far below this value, so it expands cleanly. */
+    max-height: 1000px;
     opacity: 1;
     transform: translateY(0);
 }
 
 .projects-panel-inner {
-    background-color: var(--color-panel);
-    border-radius: 20px;
-    padding: 2em;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    background-color: var(--color-bg-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-7);
+    box-shadow: var(--shadow-md);
+    transition: background-color var(--duration-normal) var(--easing-default),
+                box-shadow var(--duration-normal) var(--easing-default);
 }
 
 .projects-panel h2 {
-    color: #eafff8;
+    color: var(--color-text-inverse);
     margin-top: 0;
 }
 
@@ -467,20 +531,21 @@ main {
 }
 
 .project-card {
-    flex: 0 0 300px;
+    flex: 0 0 clamp(260px, 85vw, 300px);
     display: block;
     color: inherit;
-    background-color: #163f35;
-    border-radius: 14px;
+    background-color: var(--color-bg-inverse);
+    border-radius: var(--border-radius-md);
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                background-color var(--duration-normal) var(--easing-default);
 }
 
 .project-card:hover,
 .project-card:focus-visible {
     transform: translateY(-8px);
-    box-shadow: 0 14px 28px rgba(0,0,0,0.4);
+    box-shadow: var(--shadow-lg);
 }
 
 .project-card-thumb {
@@ -502,62 +567,70 @@ main {
 }
 
 .project-card-body {
-    padding: 1em 1.2em 1.4em;
+    padding: var(--space-4) var(--space-5) var(--space-5);
 }
 
 .project-card-body h3 {
-    margin: 0 0 0.3em;
-    color: #eafff8;
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-inverse);
 }
 
 .project-card-body p {
-    font-size: 1rem;
+    font-size: var(--font-size-base);
     text-align: left;
-    margin: 0 0 0.8em;
-    color: #d8f3ea;
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-inverse-secondary);
 }
 
 .tech-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4em;
+    gap: var(--space-2);
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
 .tech-badges li {
-    font-size: 0.75rem;
-    padding: 0.2em 0.7em;
-    border-radius: 999px;
-    background-color: rgba(148, 210, 194, 0.15);
-    border: 1px solid var(--color-loader);
-    color: var(--color-loader);
+    font-size: var(--font-size-xs);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--border-radius-full);
+    background-color: rgba(20, 37, 32, 0.35);
+    border: 1px solid var(--color-text-inverse);
+    color: var(--color-text-inverse);
+}
+
+.project-hero .tech-badges li {
+    background-color: rgba(20, 37, 32, 0.45);
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
 }
 
 .carousel-controls {
     display: flex;
     justify-content: center;
-    gap: 1em;
-    margin-top: 1.2em;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
 }
 
 .carousel-controls button {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: 1px solid var(--color-loader);
-    background: transparent;
-    color: var(--color-loader);
-    font-size: 1.2em;
+    border: 1px solid var(--color-border-focus);
+    background: rgba(148, 210, 194, 0.12);
+    color: var(--color-border-focus);
+    font-size: var(--font-size-xl);
     cursor: pointer;
-    transition: background var(--transition-fast), transform var(--transition-fast);
+    transition: background var(--transition-fast), transform var(--transition-fast),
+                color var(--duration-normal) var(--easing-default),
+                border-color var(--duration-normal) var(--easing-default);
 }
 
 .carousel-controls button:hover,
 .carousel-controls button:focus-visible {
-    background: var(--color-accent);
-    color: #0c2620;
+    background: var(--color-accent-primary);
+    color: var(--color-text-inverse);
     transform: scale(1.1);
 }
 
@@ -583,61 +656,65 @@ main {
 
 .social-icon {
     font-size: 24px;
-    color: #333;
+    color: var(--color-text-inverse);
     text-decoration: none;
-    transition: color 0.3s, transform var(--transition-fast);
+    transition: color var(--duration-fast) var(--easing-default),
+                transform var(--transition-fast);
 }
 
 .social-icon:hover {
     transform: translateY(-3px);
 }
 
-.social-icon .fa-facebook-f { color: #265acb; }
-.social-icon .fa-facebook-f:hover { color: #0040c9; }
-.social-icon .fa-twitter { color: #1da1f2; }
-.social-icon .fa-twitter:hover { color: #006db1; }
-.social-icon .fa-linkedin-in { color: #0097f4; }
-.social-icon .fa-linkedin-in:hover { color: #014970; }
-.social-icon .fa-github { color: #1b1b1b; }
-.social-icon .fa-github:hover { color: #0c0c0c; }
-.social-icon .fa-envelope { color: #d44638; }
-.social-icon .fa-envelope:hover { color: #ff1500; }
+.social-icon .fa-facebook-f { color: inherit; }
+.social-icon .fa-facebook-f:hover { color: #265acb; }
+.social-icon .fa-twitter { color: inherit; }
+.social-icon .fa-twitter:hover { color: #1da1f2; }
+.social-icon .fa-linkedin-in { color: inherit; }
+.social-icon .fa-linkedin-in:hover { color: #0097f4; }
+.social-icon .fa-github { color: inherit; }
+.social-icon .fa-github:hover { color: var(--color-text-tertiary); }
+.social-icon .fa-envelope { color: inherit; }
+.social-icon .fa-envelope:hover { color: #d44638; }
 
 /* ==========================================================================
    Individual Project Page template
    ========================================================================== */
 .project-hero {
-    background-color: var(--color-hero);
-    border-radius: 20px;
-    padding: 2.5em 2em;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-7) var(--space-6);
+    box-shadow: var(--shadow-md);
     text-align: center;
+    transition: background-color var(--duration-normal) var(--easing-default),
+                box-shadow var(--duration-normal) var(--easing-default);
 }
 
 .project-hero img {
     max-width: 100%;
-    border-radius: 14px;
-    margin: 1em 0;
+    border-radius: var(--border-radius-md);
+    margin: var(--space-4) 0;
 }
 
-.project-hero h1 {
-    color: #eafff8;
-    margin-bottom: 0.2em;
+.project-hero h1,
+.project-hero p,
+.project-back-link a {
+    color: var(--color-text-inverse);
 }
 
 .project-hero-links {
     display: flex;
     justify-content: center;
-    gap: 1em;
+    gap: var(--space-4);
     flex-wrap: wrap;
-    margin-top: 1em;
+    margin-top: var(--space-4);
 }
 
 .project-timeline {
     position: relative;
-    max-width: 900px;
-    margin: 3em auto 0;
-    padding-left: 2em;
+    max-width: var(--max-width-wide);
+    margin: var(--space-9) auto 0;
+    padding-left: var(--space-8);
 }
 
 /* the vertical line that "draws" itself down the page as sections
@@ -649,10 +726,17 @@ main {
     top: 0;
     width: 2px;
     height: 100%;
-    background: linear-gradient(to bottom, var(--color-loader), transparent 98%);
+    background: linear-gradient(to bottom, var(--color-border-focus), transparent 98%);
     transform-origin: top;
     transform: scaleY(0);
-    transition: transform 1.2s ease;
+    transition: transform var(--duration-slower) var(--easing-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-timeline::before {
+        transition: none;
+        transform: scaleY(1);
+    }
 }
 
 .project-timeline.in-view::before {
@@ -661,13 +745,14 @@ main {
 
 .project-section {
     position: relative;
-    margin-bottom: 2.5em;
-    background-color: rgba(43, 138, 118, 0.55);
-    border-radius: 14px;
-    padding: 1.4em 1.8em;
+    margin-bottom: var(--space-7);
+    background-color: var(--color-surface-timeline);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-5) var(--space-6);
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity var(--transition-medium), transform var(--transition-medium);
+    transition: opacity var(--transition-medium), transform var(--transition-medium),
+                background-color var(--duration-normal) var(--easing-default);
 }
 
 .project-section.in-view {
@@ -678,72 +763,93 @@ main {
 .project-section::before {
     content: "";
     position: absolute;
-    left: -1.85em;
+    left: calc((var(--space-8) + 0.4em) * -1);
     top: 1.6em;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--color-loader);
+    background: var(--color-border-focus);
     box-shadow: 0 0 8px 2px rgba(148, 210, 194, 0.7);
 }
 
 .project-section h2 {
     margin-top: 0;
-    color: #eafff8;
+    color: var(--color-text-inverse);
+}
+
+.project-section p {
+    color: var(--color-text-inverse-secondary);
 }
 
 .project-screenshots {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1em;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
 }
 
 .project-screenshots img {
     width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
 }
 
 .project-nav {
     display: flex;
     justify-content: space-between;
-    max-width: 900px;
-    margin: 2em auto 0;
-    gap: 1em;
+    max-width: var(--max-width-wide);
+    margin: var(--space-7) auto 0;
+    gap: var(--space-4);
 }
 
 .project-nav a {
     flex: 1;
-    background-color: var(--color-hero);
-    color: #eafff8;
-    padding: 1em 1.4em;
-    border-radius: 12px;
-    transition: transform var(--transition-fast), background var(--transition-fast);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-inverse);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--border-radius-md);
+    transition: transform var(--transition-fast), background var(--transition-fast),
+                color var(--duration-normal) var(--easing-default),
+                background-color var(--duration-normal) var(--easing-default);
 }
 
 .project-nav a:hover,
 .project-nav a:focus-visible {
     transform: translateY(-3px);
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-primary);
 }
 
 .project-nav .next { text-align: right; }
 
 .project-back-link {
     display: inline-block;
-    margin: 2em auto 0;
+    margin: var(--space-6) auto 0;
     text-align: center;
     width: 100%;
-    color: var(--color-loader);
+    color: var(--color-text-link);
 }
 
 /* ==========================================================================
    Scroll-reveal — generic stagger fade-in used across sections
    ========================================================================== */
 [data-animate] {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+/* Once JS runs it adds this class so scroll-reveal works; without JS the
+   content stays visible by default (progressive enhancement). */
+.js-animate [data-animate]:not(.in-view) {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-animate [data-animate]:not(.in-view) {
+        opacity: 1;
+        transform: translateY(0);
+        transition: none;
+    }
 }
 
 [data-animate].in-view {
@@ -755,46 +861,50 @@ main {
    Footer
    ========================================================================== */
 .site-footer {
-    background-color: var(--color-footer-bg);
-    color: var(--color-footer-text);
-    padding: 40px 20px;
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-secondary);
+    padding: var(--space-8) var(--space-5);
     text-align: center;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    border-top: 4px solid var(--color-accent);
-    margin-top: 4em;
+    font-family: var(--font-family-body);
+    border-top: 4px solid var(--color-accent-primary);
+    margin-top: var(--space-10);
+    transition: background-color var(--duration-normal) var(--easing-default),
+                color var(--duration-normal) var(--easing-default);
 }
 
 .site-footer .footer-content p {
-    margin: 0.3em 0;
-    font-size: 1rem;
-    line-height: 1.5;
+    margin: var(--space-2) 0;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
 }
 
 .site-footer .footer-content p:first-child {
-    font-weight: bold;
-    color: #ffffff;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-inverse);
 }
 
 #goTopBtn {
     display: none;
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    bottom: var(--space-6);
+    right: var(--space-6);
     z-index: 99;
     border: none;
     outline: none;
-    background: linear-gradient(135deg, #007cf0, #00dfd8);
-    color: white;
+    background: var(--color-accent-primary);
+    color: var(--color-text-inverse);
     cursor: pointer;
-    padding: 10px 15px;
-    border-radius: 5px;
-    font-size: 16px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: background 0.3s ease;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-base);
+    box-shadow: var(--shadow-md);
+    transition: background var(--duration-fast) var(--easing-default),
+                transform var(--duration-fast) var(--easing-default);
 }
 
 #goTopBtn:hover {
-    background: linear-gradient(135deg, #0056b3, #00a6a1);
+    background: var(--color-accent-primary-hover);
+    transform: translateY(-2px);
 }
 
 /* ==========================================================================
@@ -803,81 +913,131 @@ main {
    ========================================================================== */
 @media (max-width: 768px) {
     .site-footer {
-        padding: 30px 15px;
-        font-size: 0.9rem;
+        padding: var(--space-7) var(--space-4);
+        font-size: var(--font-size-sm);
     }
 }
 
-/* Below 1300px the hero card grows to fill most of the viewport, so
-   there's no side column left for the tech-nav/web-apps button to live
-   in — both drop out of absolute positioning and back into normal
-   document flow. DOM order is nav, hero, toggle, so this alone gives
-   "nav above hero, button below hero" without needing flex order. */
-@media (max-width: 1300px) {
-    body {
-        background: var(--color-bg-green);
-    }
-
-    .hero {
-        width: calc(100vw - 80px);
-    }
-
+/* --------------------------------------------------------------------------
+   Desktop enhancements — the side-column tech-nav and floating Web Apps
+   button only appear when there is enough horizontal room for them.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
     .tech-nav {
-        position: static;
-        width: 100%;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 2.5em;
-        flex-wrap: wrap;
-        margin-bottom: 2em;
-    }
-
-    .tech-nav::before,
-    .tech-node::before {
-        display: none;
+        position: absolute;
+        top: var(--space-5);
+        left: calc(75% + var(--space-5));
+        right: var(--space-5);
+        /* Override the mobile 100% width so left + right define the column
+           width; otherwise the nav stretches far past the viewport. */
+        width: auto;
+        max-width: calc(25% - var(--space-10));
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3.2em;
+        margin-bottom: 0;
     }
 
     .tech-node {
-        flex-direction: column;
-        gap: 0.4em;
+        flex-direction: row;
+    }
+
+    /* static glowing spine linking the four nodes to each other */
+    .tech-nav::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 13px;
+        width: 2px;
+        height: calc(100% - 28px);
+        background: linear-gradient(to bottom, transparent, var(--color-loader), transparent);
+        box-shadow: 0 0 8px 1px var(--color-loader);
+        opacity: 0.7;
+    }
+
+    .tech-node::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 100%;
+        transform: translateY(-50%);
+        width: 300px;
+        height: 3px;
+        margin-right: 12px;
+        background-image: repeating-linear-gradient(to left, var(--color-flow) 0 8px, transparent 8px 18px);
+        background-size: 36px 100%;
+        opacity: 0.85;
+        animation: flow-to-hero 1s linear infinite;
+        pointer-events: none;
     }
 
     .web-apps-toggle {
-        position: static;
-        display: flex;
-        width: fit-content;
-        margin: 2em auto 0;
-        animation: none;
-        box-shadow: 0 0 10px 2px rgba(0, 151, 130, 0.5);
+        position: absolute;
+        left: calc(75% + var(--space-5));
+        bottom: 0;
+        margin-top: 0;
     }
 
     .web-apps-toggle::before {
-        display: none;
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 100%;
+        transform: translateY(-50%);
+        width: 300px;
+        height: 3px;
+        margin-right: 14px;
+        background-image: repeating-linear-gradient(to right, var(--color-flow) 0 8px, transparent 8px 18px);
+        background-size: 36px 100%;
+        opacity: 0.85;
+        animation: flow-to-button 1s linear infinite;
+        pointer-events: none;
+        z-index: 0;
     }
 }
 
-@media (max-width: 840px) {
+@media (min-width: 1280px) {
+    .web-apps-toggle {
+        font-size: var(--font-size-xl);
+        padding: 14px 24px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet / small desktop tweaks
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hero {
+        width: calc(100% - var(--space-12));
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile-specific overrides
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
     .hero {
         text-align: center;
     }
-    .hero img {
-        width: 150px;
-    }
+
     .hero #hero-header {
         display: block;
     }
+
     .hero p {
-        font-size: x-large;
+        font-size: var(--font-size-base);
     }
+
     .project-timeline {
-        padding-left: 1.4em;
+        padding-left: var(--space-6);
     }
+
     .project-section::before {
-        left: -1.25em;
+        left: calc((var(--space-6) + 0.4em) * -1);
     }
+
     #goTopBtn {
-        right: 20px;
-        bottom: 20px;
+        right: var(--space-4);
+        bottom: var(--space-4);
     }
 }

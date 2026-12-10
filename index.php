@@ -56,7 +56,7 @@ if ($project) {
     <meta name="twitter:image" content="https://suryaadhikari.com.np/images/profile-pic-web.jpeg">
 
     <link rel="icon" href="images/SURYA-LOGO.png" type="image/png" />
-    <link href="https://fonts.googleapis.com/css?family=Dancing+Script" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Dancing+Script|Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 
@@ -65,6 +65,8 @@ if ($project) {
     <title><?php echo htmlspecialchars($pageTitle); ?></title>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Preloader -->
     <div id="preloader">
         <div class="loader">
@@ -75,7 +77,7 @@ if ($project) {
     <div id="main-content" style="display: none;">
         <?php include __DIR__ . '/components/header.php'; ?>
 
-        <main>
+        <main id="main">
             <?php if ($project): ?>
                 <?php include __DIR__ . '/components/project-template.php'; ?>
             <?php else: ?>
@@ -86,6 +88,7 @@ if ($project) {
 
         <?php include __DIR__ . '/components/footer.php'; ?>
     </div>
+    <script> document.documentElement.classList.add('js-animate'); </script>
     <script type="module" src="js/script.js"></script>
 </body>
 </html>

@@ -1,2 +1,6 @@
 # Configuration
 /blog/wp-config.php
+.claude/
+.agents/
+.design/
+skills-lock.json

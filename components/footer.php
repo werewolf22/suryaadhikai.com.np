@@ -9,4 +9,4 @@
         <p>Made with ❤️ in Kathmandu, Nepal</p>
     </div>
 </footer>
-<button id="goTopBtn" title="Go to top" aria-label="Go to top of page">↑ Top</button>
+<button type="button" id="goTopBtn" title="Go to top" aria-label="Go to top of page">↑ Top</button>

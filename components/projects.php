@@ -20,8 +20,8 @@ $projects = require __DIR__ . '/projects-data.php';
                             <div class="project-card-thumb">
                                 <img
                                     src="<?php echo htmlspecialchars($project['thumbnail']); ?>"
-                                    alt="<?php echo htmlspecialchars($project['title']); ?> thumbnail"
-                                    loading="lazy"
+                                    alt="<?php echo htmlspecialchars(($project['title'] ?? 'Project') . ' thumbnail'); ?>"
+                                    loading="eager"
                                     decoding="async"
                                     width="640" height="360">
                             </div>

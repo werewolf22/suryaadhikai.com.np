@@ -11,5 +11,5 @@
     <rect x="260" y="90" width="120" height="150"/>
     <rect x="440" y="140" width="120" height="100"/>
   </g>
-  <text x="50%" y="88%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#eafff8" font-weight="600" letter-spacing="1">HMS &mdash; Property Management</text>
+  <text x="50%" y="88%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#eafff8" font-weight="600" letter-spacing="1">HMS &#8212; Property Management</text>
 </svg>

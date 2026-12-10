@@ -11,5 +11,5 @@
     <circle cx="40" cy="260" r="5" fill="#94d2c2" stroke="none"/>
     <circle cx="600" cy="260" r="5" fill="#94d2c2" stroke="none"/>
   </g>
-  <text x="50%" y="88%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#eafff8" font-weight="600" letter-spacing="1">TMS &mdash; Travel Management</text>
+  <text x="50%" y="88%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#eafff8" font-weight="600" letter-spacing="1">TMS &#8212; Travel Management</text>
 </svg>

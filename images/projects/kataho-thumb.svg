@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Kataho digital addressing project placeholder thumbnail">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#216b5b"/>
+      <stop offset="100%" stop-color="#0f1f1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g4)"/>
+  <g fill="none" stroke="#94d2c2" stroke-width="1.5" opacity="0.3">
+    <path d="M120 120 L240 120 L240 240 L120 240 Z"/>
+    <path d="M280 100 L400 100 L400 220 L280 220 Z"/>
+    <path d="M440 140 L560 140 L560 260 L440 260 Z"/>
+    <circle cx="320" cy="180" r="18" fill="#94d2c2" stroke="none" opacity="0.5"/>
+  </g>
+  <text x="50%" y="52%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="42" fill="#eafff8" font-weight="600" letter-spacing="2">KATAHO</text>
+  <text x="50%" y="66%" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="18" fill="#94d2c2" letter-spacing="1">Digital Addressing</text>
+</svg>

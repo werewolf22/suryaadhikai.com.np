@@ -24,9 +24,11 @@ $techLinks = [
 
     <nav class="tech-nav" aria-label="Technology skills">
         <?php foreach ($techLinks as $tech): ?>
-            <a class="tech-node" target="_blank" rel="noopener" href="<?php echo htmlspecialchars($tech['href']); ?>">
+            <a class="tech-node" target="_blank" rel="noopener"
+               href="<?php echo htmlspecialchars($tech['href']); ?>"
+               aria-label="Open Surya's <?php echo htmlspecialchars($tech['label']); ?> skill repository (opens in new tab)">
                 <span class="node-dot" aria-hidden="true"></span>
-                <span class="node-label"><?php echo htmlspecialchars($tech['label']); ?></span>
+                <span class="node-label" aria-hidden="true"><?php echo htmlspecialchars($tech['label']); ?></span>
             </a>
         <?php endforeach; ?>
     </nav>
@@ -68,7 +70,7 @@ $techLinks = [
         <!-- Contact Me Section with Social Media Icons -->
         <section id="contact" data-animate data-animate-delay="200">
             <h2>Contact Me</h2>
-            <span>Feel free to reach out to me.</span>
+            <span class="contact-hint">Feel free to reach out to me.</span>
             <div class="social-icons">
                 <a href="https://x.com/werewolf939" target="_blank" rel="noopener" class="social-icon" aria-label="Surya Adhikari on X (Twitter)">
                     <i class="fab fa-twitter" aria-hidden="true"></i>

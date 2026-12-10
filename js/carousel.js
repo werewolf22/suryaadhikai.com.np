@@ -42,11 +42,36 @@ export class Carousel {
         this._bindDrag();
         this._bindKeyboard();
 
-        // Recompute position on resize since slide widths may change.
+        // Recompute position on viewport resize, and also when the carousel
+        // becomes visible (e.g. the projects panel slides open) so the track
+        // is positioned correctly after the slide widths have been resolved.
         window.addEventListener('resize', () => this._goTo(this.index, false));
+        if ('ResizeObserver' in window) {
+            this.resizeObserver = new ResizeObserver(() => {
+                this._goTo(this.index, false);
+            });
+            this.resizeObserver.observe(this.viewport);
+        }
 
         this._goTo(this.index, false);
-        this.play();
+
+        // Only autoplay while the carousel is visible. This prevents the track
+        // from drifting to an unexpected slide while the projects panel is
+        // collapsed, and avoids wasted motion off-screen.
+        if ('IntersectionObserver' in window) {
+            this.visibilityObserver = new IntersectionObserver((entries) => {
+                const visible = entries[0]?.isIntersecting;
+                if (visible) {
+                    this._goTo(this.index, false);
+                    this.play();
+                } else {
+                    this.pause();
+                }
+            }, { threshold: 0 });
+            this.visibilityObserver.observe(this.root);
+        } else {
+            this.play();
+        }
     }
 
     /** Clone the first and last slide so looping never shows an empty edge. */
@@ -102,20 +127,35 @@ export class Carousel {
         });
     }
 
-    /** Mouse drag + touch swipe, unified through Pointer Events. */
+    /** Mouse drag + touch swipe, unified through Pointer Events.
+     *
+     * We only capture the pointer once the user has moved a few pixels,
+     * so a simple tap/click on a project-card link still reaches the
+     * anchor and navigates to the project detail page. Without this,
+     * `setPointerCapture` redirects pointerup/click to the track and
+     * the link is never followed.
+     */
     _bindDrag() {
         this.track.addEventListener('pointerdown', (event) => {
+            // Left button only (or touch/pen primary); ignore multi-touch.
+            if (event.button !== 0 && event.button !== -1) return;
             this.dragging = true;
+            this.pointerCaptured = false;
             this.dragStartX = event.clientX;
             this.dragStartOffset = this._currentOffset();
             this.track.style.transition = 'none';
-            this.track.setPointerCapture(event.pointerId);
             this.pause();
         });
 
         this.track.addEventListener('pointermove', (event) => {
             if (!this.dragging) return;
             const delta = event.clientX - this.dragStartX;
+            // Capture the pointer only once the user intends to drag.
+            if (!this.pointerCaptured && Math.abs(delta) > 5) {
+                this.pointerCaptured = true;
+                this.track.setPointerCapture(event.pointerId);
+            }
+            // Follow the finger/mouse from the first pixel for a 1:1 feel.
             this.track.style.transform = `translateX(${this.dragStartOffset + delta}px)`;
         });
 
@@ -124,6 +164,18 @@ export class Carousel {
             this.dragging = false;
             const delta = event.clientX - this.dragStartX;
             const threshold = 50;
+
+            // Release capture before the browser synthesizes the click,
+            // so a short tap still lands on the original link target.
+            if (this.pointerCaptured) {
+                try {
+                    this.track.releasePointerCapture(event.pointerId);
+                } catch {
+                    // Capture may already be lost; ignore.
+                }
+                this.pointerCaptured = false;
+            }
+
             if (delta > threshold) {
                 this.prev();
             } else if (delta < -threshold) {

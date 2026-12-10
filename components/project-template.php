@@ -17,8 +17,8 @@ $nextProject = $projects[($projectIndex + 1) % $total];
         <p class="project-back-link"><a href="index.php">&larr; Back to all projects</a></p>
         <h1><?php echo htmlspecialchars($project['title']); ?></h1>
         <img src="<?php echo htmlspecialchars($project['hero_image']); ?>"
-             alt="<?php echo htmlspecialchars($project['title']); ?> hero image"
-             loading="lazy" decoding="async" width="640" height="360">
+             alt="<?php echo htmlspecialchars(($project['title'] ?? 'Project') . ' hero image'); ?>"
+             loading="eager" decoding="async" width="640" height="360">
 
         <ul class="tech-badges" style="justify-content: center;">
             <?php foreach ($project['tech'] as $tech): ?>
@@ -61,9 +61,9 @@ $nextProject = $projects[($projectIndex + 1) % $total];
             <h2>Screenshots</h2>
             <?php if (!empty($project['screenshots'])): ?>
                 <div class="project-screenshots">
-                    <?php foreach ($project['screenshots'] as $shot): ?>
+                    <?php foreach ($project['screenshots'] as $i => $shot): ?>
                         <img src="<?php echo htmlspecialchars($shot); ?>"
-                             alt="<?php echo htmlspecialchars($project['title']); ?> screenshot"
+                             alt="<?php echo htmlspecialchars(($project['title'] ?? 'Project') . ' screenshot ' . ($i + 1)); ?>"
                              loading="lazy" decoding="async">
                     <?php endforeach; ?>
                 </div>

@@ -1,0 +1,276 @@
+/* ==========================================================================
+   Design tokens
+   Philosophy: Japanese Minimalism (ma, washi, sumi ink, restrained nature)
+   ----------------------------------------------------------------------------
+   - Generous whitespace, low-contrast neutrals, and a single calm accent.
+   - Light mode reads like warm paper with moss-ink accents.
+   - Dark mode reads like ink on night paper, never pure black / pure white.
+   - The existing wolf/teal brand is preserved but cleaned into a unified scale.
+   ========================================================================== */
+
+:root {
+    /* ----------------------------------------------------------------------
+       Primitive palette
+       ---------------------------------------------------------------------- */
+    /* Ink & paper — Japanese minimalism prefers warm neutrals over cold greys */
+    --color-palette-ink:        #1C1C1A;
+    --color-palette-charcoal:   #3D3D3B;
+    --color-palette-stone:      #8C8A86;
+    --color-palette-fog:        #B8B5AE;
+    --color-palette-washi:      #F7F5F0; /* warm paper white */
+    --color-palette-cloud:      #EFEDE8;
+    --color-palette-mist:       #E5E2DA;
+
+    /* Brand greens — calmed from the existing teal/wolf theme */
+    --color-palette-green-900:  #0F2520;
+    --color-palette-green-800:  #19322B;
+    --color-palette-green-700:  #1E3D36;
+    --color-palette-green-650:  #1F5B4D; /* existing panels/cards */
+    --color-palette-green-600:  #2B8A76; /* existing hero surface */
+    --color-palette-green-550:  #256658; /* existing connector lines */
+    --color-palette-green-500:  #2EB096; /* existing accent */
+    --color-palette-green-450:  #009782; /* existing buttons */
+    --color-palette-green-400:  #4ECFB5;
+    --color-palette-green-300:  #94D2C2; /* existing loader highlights */
+    --color-palette-green-200:  #C9E8DE;
+    --color-palette-green-100:  #EAFBF5; /* existing near-white text on dark surfaces */
+    --color-palette-green-flow: #19C39F; /* existing flow connectors */
+
+    /* Status accents — muted, earthy, never neon */
+    --color-palette-moss:       #5A7F6C;
+    --color-palette-amber:      #C49A45;
+    --color-palette-rust:       #A15D4A;
+    --color-palette-indigo:     #5A6D8C;
+
+    /* ----------------------------------------------------------------------
+       Semantic color tokens — light mode
+       ---------------------------------------------------------------------- */
+    --color-bg-primary:         var(--color-palette-washi);
+    --color-bg-secondary:       var(--color-palette-green-600);
+    --color-bg-tertiary:        var(--color-palette-green-650);
+    --color-bg-inverse:         var(--color-palette-ink);
+
+    --color-text-primary:       var(--color-palette-ink);
+    --color-text-secondary:     #5F5D59;
+    --color-text-tertiary:      var(--color-palette-stone);
+    --color-text-inverse:       var(--color-palette-green-100);
+    --color-text-inverse-secondary: var(--color-palette-green-300);
+    --color-text-link:          var(--color-palette-green-600);
+
+    --color-border-primary:     var(--color-palette-mist);
+    --color-border-secondary:   var(--color-palette-green-550);
+    --color-border-focus:       var(--color-palette-green-500);
+
+    --color-accent-primary:            var(--color-palette-green-500);
+    --color-accent-primary-hover:      var(--color-palette-green-400);
+    --color-accent-primary-active:     var(--color-palette-green-700);
+    --color-accent-secondary:          var(--color-palette-green-450);
+
+    --color-status-success:     var(--color-palette-moss);
+    --color-status-warning:     var(--color-palette-amber);
+    --color-status-error:       var(--color-palette-rust);
+    --color-status-info:        var(--color-palette-indigo);
+
+    --color-surface-overlay:    rgba(28, 28, 26, 0.55);
+    --color-surface-navbar:     var(--color-palette-green-700);
+    --color-surface-timeline:   rgba(43, 138, 118, 0.55);
+
+    /* ----------------------------------------------------------------------
+       Legacy aliases — keep existing components working while the codebase
+       transitions to the semantic tokens above. These are intentionally
+       thin wrappers around the new system, not a second palette.
+       ---------------------------------------------------------------------- */
+    --color-bg-green:     var(--color-palette-green-650);
+    --color-hero:         var(--color-bg-secondary);
+    --color-navbar:       var(--color-surface-navbar);
+    --color-accent:       var(--color-accent-primary);
+    --color-accent-strong: var(--color-accent-primary-active);
+    --color-button:       var(--color-accent-secondary);
+    --color-line:         var(--color-border-secondary);
+    --color-flow:         var(--color-palette-green-flow);
+    --color-loader:       var(--color-border-focus);
+    --color-loader-dark:  var(--color-bg-inverse);
+    --color-text:         var(--color-text-primary);
+    --color-footer-bg:    var(--color-bg-inverse);
+    --color-footer-text:  var(--color-text-secondary);
+    --color-panel:        var(--color-bg-tertiary);
+
+    --transition-fast:    var(--duration-normal) var(--easing-default);
+    --transition-medium:  var(--duration-slow)   var(--easing-default);
+
+    /* ----------------------------------------------------------------------
+       Spacing
+       Base unit: 8px. Japanese Minimalism favors a spacious grid, so the
+       scale grows quickly. Existing 20px/40px component spacing can be
+       expressed as calc() combinations of these steps when refactoring.
+       ---------------------------------------------------------------------- */
+    --space-0:  0;
+    --space-1:  2px;   /* 8 * 0.25 */
+    --space-2:  4px;   /* 8 * 0.5  */
+    --space-3:  6px;   /* 8 * 0.75 */
+    --space-4:  8px;   /* 8 * 1    */
+    --space-5:  12px;  /* 8 * 1.5  */
+    --space-6:  16px;  /* 8 * 2    */
+    --space-7:  24px;  /* 8 * 3    */
+    --space-8:  32px;  /* 8 * 4    */
+    --space-9:  48px;  /* 8 * 6    */
+    --space-10: 64px;  /* 8 * 8    */
+    --space-11: 96px;  /* 8 * 12   */
+    --space-12: 128px; /* 8 * 16   */
+
+    /* ----------------------------------------------------------------------
+       Typography
+       Display keeps the existing Dancing Script brand mark.
+       Body uses a Japanese-minimal stack with a system fallback.
+       Load Noto Sans JP if you want the intended look; otherwise the
+       Apple / Windows / Android fallbacks handle it gracefully.
+       ---------------------------------------------------------------------- */
+    --font-family-display: "Dancing Script", cursive;
+    --font-family-body:    "Hiragino Sans", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+    --font-family-mono:    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+    --font-size-xs:   0.75rem;   /* 12px */
+    --font-size-sm:   0.875rem;  /* 14px */
+    --font-size-base: 1rem;      /* 16px */
+    --font-size-md:   1.125rem;  /* 18px */
+    --font-size-lg:   1.25rem;   /* 20px */
+    --font-size-xl:   1.5rem;    /* 24px */
+    --font-size-2xl:  2rem;      /* 32px */
+    --font-size-3xl:  2.5rem;    /* 40px */
+    --font-size-4xl:  3.5rem;    /* 56px */
+
+    --font-weight-normal:   400;
+    --font-weight-medium:   500;
+    --font-weight-semibold: 600;
+    --font-weight-bold:     700;
+
+    --line-height-tight:    1.2;
+    --line-height-normal:   1.6;
+    --line-height-relaxed:  1.8;
+
+    --letter-spacing-tight:  -0.02em;
+    --letter-spacing-normal:  0;
+    --letter-spacing-wide:    0.08em;
+
+    /* ----------------------------------------------------------------------
+       Layout
+       ---------------------------------------------------------------------- */
+    --max-width-content: 75ch;
+    --max-width-wide:    1200px;
+    --max-width-page:    1400px;
+
+    --border-radius-sm:   4px;
+    --border-radius-md:   8px;
+    --border-radius-lg:   16px;
+    --border-radius-full: 999px;
+
+    /* Soft, diffuse shadows in the ink family */
+    --shadow-sm:   0 1px 2px  rgba(28, 28, 26, 0.06);
+    --shadow-md:   0 4px 12px rgba(28, 28, 26, 0.10);
+    --shadow-lg:   0 8px 24px rgba(28, 28, 26, 0.14);
+    --shadow-focus: 0 0 0 3px var(--color-border-focus);
+
+    /* ----------------------------------------------------------------------
+       Motion — calm, deliberate, never jarring
+       ---------------------------------------------------------------------- */
+    --duration-instant:  50ms;
+    --duration-fast:     150ms;
+    --duration-normal:   250ms;
+    --duration-slow:     400ms;
+    --duration-slower:   600ms;
+
+    --easing-default:    cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-in:         cubic-bezier(0.4, 0, 1, 1);
+    --easing-out:        cubic-bezier(0, 0, 0.2, 1);
+    --easing-bounce:     cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ----------------------------------------------------------------------
+       Responsive breakpoints
+       ---------------------------------------------------------------------- */
+    --breakpoint-sm:   375px;
+    --breakpoint-md:   768px;
+    --breakpoint-lg:   1024px;
+    --breakpoint-xl:   1280px;
+    --breakpoint-2xl:  1536px;
+}
+
+/* ==========================================================================
+   Dark mode
+   ========================================================================== */
+[data-theme="dark"] {
+    --color-bg-primary:   #121211;
+    --color-bg-secondary: var(--color-palette-green-800);
+    --color-bg-tertiary:  var(--color-palette-green-700);
+    --color-bg-inverse:   #0E0E0D;
+
+    --color-text-primary:   var(--color-palette-cloud);
+    --color-text-secondary: #A09E99;
+    --color-text-tertiary:  #6B6965;
+    --color-text-inverse:   var(--color-palette-washi);
+    --color-text-inverse-secondary: var(--color-palette-mist);
+    --color-text-link:      var(--color-palette-green-400);
+
+    --color-border-primary:   #2A2A28;
+    --color-border-secondary: var(--color-palette-green-700);
+    --color-border-focus:     var(--color-palette-green-400);
+
+    --color-accent-primary:        var(--color-palette-green-400);
+    --color-accent-primary-hover:  #6DD9C5;
+    --color-accent-primary-active: var(--color-palette-green-500);
+    --color-accent-secondary:      #38B09C;
+
+    --color-status-success: #7A9E8A;
+    --color-status-warning: #D4B36A;
+    --color-status-error:   #C27B65;
+    --color-status-info:    #8292AD;
+
+    --color-surface-overlay:  rgba(0, 0, 0, 0.65);
+    --color-surface-navbar:   var(--color-palette-green-900);
+    --color-surface-timeline: rgba(25, 50, 43, 0.80);
+
+    /* Shadows stay darker and more transparent in dark mode */
+    --shadow-sm:   0 1px 2px  rgba(0, 0, 0, 0.25);
+    --shadow-md:   0 4px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg:   0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-focus: 0 0 0 3px var(--color-border-focus);
+}
+
+/* Respect system preference unless the user has manually picked a theme. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --color-bg-primary:   #121211;
+        --color-bg-secondary: var(--color-palette-green-800);
+        --color-bg-tertiary:  var(--color-palette-green-700);
+        --color-bg-inverse:   #0E0E0D;
+
+        --color-text-primary:   var(--color-palette-cloud);
+        --color-text-secondary: #A09E99;
+        --color-text-tertiary:  #6B6965;
+        --color-text-inverse:   var(--color-palette-washi);
+        --color-text-inverse-secondary: var(--color-palette-mist);
+        --color-text-link:      var(--color-palette-green-400);
+
+        --color-border-primary:   #2A2A28;
+        --color-border-secondary: var(--color-palette-green-700);
+        --color-border-focus:     var(--color-palette-green-400);
+
+        --color-accent-primary:        var(--color-palette-green-400);
+        --color-accent-primary-hover:  #6DD9C5;
+        --color-accent-primary-active: var(--color-palette-green-500);
+        --color-accent-secondary:      #38B09C;
+
+        --color-status-success: #7A9E8A;
+        --color-status-warning: #D4B36A;
+        --color-status-error:   #C27B65;
+        --color-status-info:    #8292AD;
+
+        --color-surface-overlay:  rgba(0, 0, 0, 0.65);
+        --color-surface-navbar:   var(--color-palette-green-900);
+        --color-surface-timeline: rgba(25, 50, 43, 0.80);
+
+        --shadow-sm:   0 1px 2px  rgba(0, 0, 0, 0.25);
+        --shadow-md:   0 4px 12px rgba(0, 0, 0, 0.35);
+        --shadow-lg:   0 8px 24px rgba(0, 0, 0, 0.45);
+        --shadow-focus: 0 0 0 3px var(--color-border-focus);
+    }
+}

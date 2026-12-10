@@ -3,6 +3,57 @@ import { Carousel } from './carousel.js';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ----------------------------------------------------------------------
+   Theme toggle
+   Respects saved preference, then system preference, then defaults light.
+   ---------------------------------------------------------------------- */
+function initThemeToggle() {
+    const toggle = document.querySelector('.theme-toggle');
+    if (!toggle) return;
+
+    const STORAGE_KEY = 'theme-preference';
+    const root = document.documentElement;
+
+    const applyTheme = (theme) => {
+        if (theme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            toggle.setAttribute('aria-pressed', 'true');
+        } else {
+            root.setAttribute('data-theme', 'light');
+            toggle.setAttribute('aria-pressed', 'false');
+        }
+    };
+
+    const getSavedTheme = () => {
+        try {
+            return localStorage.getItem(STORAGE_KEY);
+        } catch {
+            return null;
+        }
+    };
+
+    const saveTheme = (theme) => {
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+        } catch {
+            // Ignore private-mode / blocked storage errors.
+        }
+    };
+
+    const initial = getSavedTheme()
+        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(initial);
+
+    toggle.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        saveTheme(next);
+    });
+}
+
+initThemeToggle();
+
 /* ---------------------------------------------------------------------
    Preloader
    --------------------------------------------------------------------- */
@@ -17,6 +68,7 @@ function initPreloader() {
     };
 
     if (prefersReducedMotion) {
+        preloader.style.display = 'none';
         reveal();
         return;
     }
@@ -24,7 +76,7 @@ function initPreloader() {
     // Fade the preloader out, then swap visibility once the fade finishes
     // (rather than a fixed setTimeout guessing the transition length).
     window.addEventListener('load', () => {
-        preloader.style.transition = 'opacity 0.6s ease';
+        preloader.style.transition = 'opacity var(--duration-slower) var(--easing-default)';
         preloader.style.opacity = '0';
         preloader.addEventListener('transitionend', reveal, { once: true });
     });
@@ -70,11 +122,8 @@ function initProjectsPanel() {
     const panel = document.getElementById('projects-overview');
     if (!toggle || !panel) return;
 
-    const inner = panel.querySelector('.projects-panel-inner');
-
     const open = () => {
         panel.classList.add('is-open');
-        panel.style.maxHeight = inner.scrollHeight + 'px';
         panel.setAttribute('aria-hidden', 'false');
         toggle.setAttribute('aria-expanded', 'true');
 
@@ -86,7 +135,6 @@ function initProjectsPanel() {
 
     const close = () => {
         panel.classList.remove('is-open');
-        panel.style.maxHeight = '0px';
         panel.setAttribute('aria-hidden', 'true');
         toggle.setAttribute('aria-expanded', 'false');
     };
@@ -94,13 +142,6 @@ function initProjectsPanel() {
     toggle.addEventListener('click', () => {
         const isOpen = panel.classList.contains('is-open');
         isOpen ? close() : open();
-    });
-
-    // Keep the measured height correct if content reflows (e.g. viewport resize).
-    window.addEventListener('resize', () => {
-        if (panel.classList.contains('is-open')) {
-            panel.style.maxHeight = inner.scrollHeight + 'px';
-        }
     });
 }
 
